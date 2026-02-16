@@ -24,7 +24,7 @@ class TestEnqueue:
     def test_enqueue_adds_event_to_queue(self):
         transport = BatchTransport(
             api_key="am_test_123",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,  # long so no auto-flush
             max_batch_size=100,
         )
@@ -37,7 +37,7 @@ class TestEnqueue:
     def test_enqueue_never_blocks_caller(self):
         transport = BatchTransport(
             api_key="am_test_123",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -55,14 +55,14 @@ class TestFlush:
     def test_flush_sends_batch_post(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 3, "rejected": 0},
             status=202,
         )
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -74,7 +74,7 @@ class TestFlush:
 
             assert len(responses.calls) == 1
             req = responses.calls[0].request
-            assert req.url == "https://api.agentmeter.com/v1/events"
+            assert req.url == "https://api.edesto.com/v1/events"
             assert req.headers["Authorization"] == "Bearer am_test_key"
             body = json.loads(req.body)
             assert len(body) == 3
@@ -87,7 +87,7 @@ class TestFlush:
     def test_flush_empty_queue_is_noop(self):
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -103,14 +103,14 @@ class TestAutoFlush:
     def test_auto_flush_at_interval(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 1},
             status=202,
         )
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=0.1,
             max_batch_size=100,
         )
@@ -125,14 +125,14 @@ class TestAutoFlush:
     def test_auto_flush_at_max_batch_size(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 5},
             status=202,
         )
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,  # long interval
             max_batch_size=5,
         )
@@ -150,18 +150,18 @@ class TestAutoFlush:
 class TestRetry:
     @responses.activate
     def test_retry_on_5xx(self):
-        responses.add(responses.POST, "https://api.agentmeter.com/v1/events", status=500)
-        responses.add(responses.POST, "https://api.agentmeter.com/v1/events", status=500)
+        responses.add(responses.POST, "https://api.edesto.com/v1/events", status=500)
+        responses.add(responses.POST, "https://api.edesto.com/v1/events", status=500)
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 1},
             status=202,
         )
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -176,11 +176,11 @@ class TestRetry:
     @responses.activate
     def test_drop_events_after_3_retries(self):
         for _ in range(3):
-            responses.add(responses.POST, "https://api.agentmeter.com/v1/events", status=500)
+            responses.add(responses.POST, "https://api.edesto.com/v1/events", status=500)
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -194,11 +194,11 @@ class TestRetry:
 
     @responses.activate
     def test_no_retry_on_4xx(self):
-        responses.add(responses.POST, "https://api.agentmeter.com/v1/events", status=400)
+        responses.add(responses.POST, "https://api.edesto.com/v1/events", status=400)
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -215,14 +215,14 @@ class TestShutdown:
     def test_shutdown_flushes_remaining_events(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 2},
             status=202,
         )
 
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
         )
@@ -242,7 +242,7 @@ class TestDebugMode:
     def test_debug_mode_prints_instead_of_sending(self, capsys):
         transport = BatchTransport(
             api_key="am_test_key",
-            endpoint="https://api.agentmeter.com",
+            endpoint="https://api.edesto.com",
             flush_interval=60,
             max_batch_size=100,
             debug=True,

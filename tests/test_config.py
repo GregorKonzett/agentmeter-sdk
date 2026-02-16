@@ -7,7 +7,7 @@ class TestConfig:
     def test_config_defaults(self):
         config = Config()
         assert config.api_key == ""
-        assert config.endpoint == "https://api.agentmeter.com"
+        assert config.endpoint == "https://api.edesto.com"
         assert config.flush_interval == 5.0
         assert config.max_batch_size == 100
         assert config.enabled is True
@@ -34,7 +34,7 @@ class TestConfig:
         config = Config()
         config.update(api_key="am_test_456")
         assert config.api_key == "am_test_456"
-        assert config.endpoint == "https://api.agentmeter.com"  # unchanged default
+        assert config.endpoint == "https://api.edesto.com"  # unchanged default
 
     def test_global_config_is_singleton(self):
         # The module-level _global_config should be a Config instance

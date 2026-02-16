@@ -41,7 +41,7 @@ class TestEndToEndOpenAI:
     def test_sync_openai_call_sends_event(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 1},
             status=202,
         )
@@ -83,7 +83,7 @@ class TestEndToEndAnthropic:
     def test_sync_anthropic_call_sends_event(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 1},
             status=202,
         )
@@ -117,13 +117,13 @@ class TestBatching:
     def test_multiple_calls_batch_correctly(self):
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 3},
             status=202,
         )
         responses.add(
             responses.POST,
-            "https://api.agentmeter.com/v1/events",
+            "https://api.edesto.com/v1/events",
             json={"accepted": 2},
             status=202,
         )
