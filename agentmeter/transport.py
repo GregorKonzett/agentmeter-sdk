@@ -93,9 +93,13 @@ class BatchTransport:
                     timeout=10,
                 )
                 if resp.status_code < 500:
-                    return  # Success or client error (don't retry 4xx)
-            except requests.RequestException:
-                pass
+                    if resp.status_code >= 400:
+                        logger.warning(
+                            f"agentmeter: server returned {resp.status_code}: {resp.text}"
+                        )
+                    return
+            except requests.RequestException as e:
+                logger.warning(f"agentmeter: request failed (attempt {attempt + 1}/3): {e}")
 
             if attempt < 2:
                 time.sleep(2**attempt)

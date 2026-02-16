@@ -41,7 +41,6 @@ import agentmeter
 
 agentmeter.init(
     api_key=agentmeter_key,
-    endpoint="http://localhost:8000",
 )
 print("[agentmeter] SDK initialized\n")
 
@@ -65,7 +64,7 @@ def header(title):
     print(f"  Test {test_num}: {title}")
     print(f"{'=' * 60}")
 
-user_id = "test-user-long"
+user_id = "test-user-12"
 
 # ----------------------------------------------------------------
 # 1. OpenAI — Sync
